@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SPK Pemilihan Laptop – Metode SAW</title>
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --primary     : #1a56db;
+      --primary-dark: #1040a8;
+      --accent      : #0ea5e9;
+      --success-clr : #059669;
+      --danger-clr  : #dc2626;
+      --bg          : #f0f4ff;
+      --card-bg     : #ffffff;
+      --border      : #dde3f0;
+      --text        : #0f172a;
+      --muted       : #64748b;
+      --mono        : 'JetBrains Mono', monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background : var(--bg);
+      color      : var(--text);
+      min-height : 100vh;
+    }
+
+    /* ── HEADER ── */
+    .site-header {
+      background: linear-gradient(135deg, #0f2460 0%, #1a56db 60%, #0ea5e9 100%);
+      padding: 2.5rem 0 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .site-header::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+    .site-header .badge-method {
+      display: inline-flex; align-items: center; gap: .35rem;
+      background: rgba(255,255,255,.15);
+      border: 1px solid rgba(255,255,255,.25);
+      color: #fff;
+      padding: .3rem .75rem;
+      border-radius: 999px;
+      font-size: .72rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase;
+      margin-bottom: .75rem;
+    }
+    .site-header h1 {
+      color: #fff; font-size: clamp(1.25rem, 3vw, 1.75rem); font-weight: 800; line-height: 1.25;
+    }
+    .site-header p.subtitle { color: rgba(255,255,255,.75); font-size: .9rem; margin-top: .4rem; }
+
+    /* Bobot pill row */
+    .bobot-pills { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.25rem; }
+    .bobot-pill {
+      background: rgba(255,255,255,.12);
+      border: 1px solid rgba(255,255,255,.22);
+      border-radius: 8px; padding: .35rem .8rem;
+      color: #fff; font-size: .78rem; font-weight: 600;
+    }
+    .bobot-pill span { font-family: var(--mono); font-size: .85rem; color: #7dd3fc; }
+
+    /* ── LAYOUT ── */
+    .main-wrap { max-width: 1200px; margin: 0 auto; padding: 2rem 1rem 4rem; }
+
+    /* ── SECTION TITLE ── */
+    .sec-title {
+      display: flex; align-items: center; gap: .6rem;
+      font-size: 1rem; font-weight: 700; color: var(--primary);
+      margin-bottom: 1rem; padding-bottom: .6rem;
+      border-bottom: 2px solid var(--border);
+    }
+    .sec-title .icon-box {
+      width: 30px; height: 30px; border-radius: 8px;
+      background: var(--primary); color: #fff;
+      display: flex; align-items: center; justify-content: center;
+      font-size: .85rem;
+    }
+
+    /* ── CARD ── */
+    .spk-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.5rem;
+      margin-bottom: 1.75rem;
+      box-shadow: 0 2px 16px rgba(26,86,219,.06);
+    }
+
+    /* ── FORM ── */
+    .form-label { font-weight: 600; font-size: .82rem; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+    .form-control, .form-select {
+      border-radius: 10px; border: 1.5px solid var(--border);
+      font-size: .88rem; padding: .55rem .85rem;
+      transition: border-color .2s, box-shadow .2s;
+    }
+    .form-control:focus, .form-select:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(26,86,219,.12);
+    }
+    .form-control.is-valid  { border-color: var(--success-clr); }
+    .input-group-text {
+      background: #f1f5ff; border: 1.5px solid var(--border);
+      font-size: .82rem; color: var(--muted); font-weight: 600;
+    }
+
+    /* ── BUTTONS ── */
+    .btn-primary-spk {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+      border: none; border-radius: 10px;
+      color: #fff; font-weight: 700; font-size: .88rem;
+      padding: .6rem 1.4rem;
+      transition: opacity .2s, transform .15s;
+    }
+    .btn-primary-spk:hover { opacity: .9; transform: translateY(-1px); color: #fff; }
+
+    .btn-danger-spk {
+      background: transparent; border: 1.5px solid #fecaca;
+      color: var(--danger-clr); border-radius: 8px;
+      padding: .25rem .6rem; font-size: .78rem; font-weight: 600;
+      transition: background .15s, color .15s;
+    }
+    .btn-danger-spk:hover { background: var(--danger-clr); color: #fff; border-color: var(--danger-clr); }
+
+    /* ── TABLE ── */
+    .spk-table { border-collapse: separate; border-spacing: 0; width: 100%; font-size: .84rem; }
+    .spk-table thead tr th {
+      background: #f1f5ff; color: var(--primary);
+      font-weight: 700; font-size: .75rem; text-transform: uppercase; letter-spacing: .05em;
+      padding: .65rem .85rem; border-bottom: 2px solid var(--border);
+    }
+    .spk-table thead tr th:first-child { border-radius: 10px 0 0 0; }
+    .spk-table thead tr th:last-child  { border-radius: 0 10px 0 0; }
+    .spk-table tbody tr td {
+      padding: .6rem .85rem; border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+    .spk-table tbody tr:last-child td { border-bottom: none; }
+    .spk-table tbody tr:hover td { background: #f8faff; }
+
+    .mono { font-family: var(--mono); font-size: .82rem; color: #334155; }
+    .formula-cell { font-family: var(--mono); font-size: .78rem; color: var(--muted); }
+    .result-cell  { font-family: var(--mono); font-weight: 700; color: var(--primary); }
+
+    /* ── RANKING ── */
+    .rank-badge {
+      width: 30px; height: 30px; border-radius: 50%;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: .82rem;
+    }
+    .rank-1 { background: linear-gradient(135deg,#f59e0b,#d97706); color:#fff; box-shadow: 0 2px 8px rgba(245,158,11,.4); }
+    .rank-2 { background: linear-gradient(135deg,#94a3b8,#64748b); color:#fff; }
+    .rank-3 { background: linear-gradient(135deg,#cd7c2f,#92400e); color:#fff; }
+    .rank-n { background: #e2e8f0; color: #475569; }
+
+    .skor-bar-wrap { display: flex; align-items: center; gap: .6rem; }
+    .skor-bar {
+      flex: 1; height: 8px; background: #e2e8f0; border-radius: 999px; overflow: hidden;
+    }
+    .skor-bar-fill {
+      height: 100%; border-radius: 999px;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      transition: width .6s ease;
+    }
+    .skor-val { font-family: var(--mono); font-weight: 700; color: var(--primary); font-size: .88rem; min-width: 46px; }
+
+    /* winner row */
+    .row-winner td { background: linear-gradient(90deg,#fffbeb 0%,#fff 100%) !important; }
+    .row-winner td:first-child { border-left: 3px solid #f59e0b; }
+
+    /* empty state */
+    .empty-state { text-align: center; padding: 2.5rem 1rem; color: var(--muted); }
+    .empty-state i { font-size: 2.5rem; opacity: .3; display: block; margin-bottom: .75rem; }
+
+    /* alert */
+    .alert { border-radius: 10px; font-size: .88rem; font-weight: 500; }
+
+    /* info row for bobot in table */
+    .bobot-info-row td {
+      background: #eff6ff !important; font-size: .75rem;
+      color: var(--primary); font-weight: 700;
+      font-family: var(--mono); border-top: 2px solid #bfdbfe !important;
+    }
+
+    /* responsive scroll */
+    .table-scroll { overflow-x: auto; border-radius: 12px; border: 1px solid var(--border); }
+
+    @media (max-width: 768px) {
+      .spk-card { padding: 1rem; }
+      .main-wrap { padding: 1rem .75rem 3rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════
+     HEADER
+══════════════════════════════════════════ -->
+<header class="site-header">
+  <div class="container">
+    <div class="badge-method"><i class="bi bi-cpu-fill"></i> Decision Support System</div>
+    <h1><i class="bi bi-laptop me-2"></i>SPK Pemilihan Laptop Operasional Perusahaan</h1>
+    <p class="subtitle">Menggunakan Metode Simple Additive Weighting (SAW)</p>
+
+    <div class="bobot-pills">
+      <div class="bobot-pill">C1 Harga &nbsp;<span>W={{ "%.2f"|format(bobot.C1) }}</span> <small style="opacity:.7;font-size:.7rem;margin-left:.3rem">(Cost)</small></div>
+      <div class="bobot-pill">C2 RAM &nbsp;<span>W={{ "%.2f"|format(bobot.C2) }}</span> <small style="opacity:.7;font-size:.7rem;margin-left:.3rem">(Benefit)</small></div>
+      <div class="bobot-pill">C3 SSD &nbsp;<span>W={{ "%.2f"|format(bobot.C3) }}</span> <small style="opacity:.7;font-size:.7rem;margin-left:.3rem">(Benefit)</small></div>
+      <div class="bobot-pill">C4 Berat &nbsp;<span>W={{ "%.2f"|format(bobot.C4) }}</span> <small style="opacity:.7;font-size:.7rem;margin-left:.3rem">(Cost)</small></div>
+    </div>
+  </div>
+</header>
+
+<!-- ══════════════════════════════════════════
+     MAIN
+══════════════════════════════════════════ -->
+<div class="main-wrap">
+
+  <!-- Flash Messages -->
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      {% for category, message in messages %}
+        <div class="alert alert-{{ category }} alert-dismissible fade show d-flex align-items-center gap-2 mb-3" role="alert">
+          <i class="bi bi-{{ 'check-circle-fill' if category == 'success' else 'exclamation-triangle-fill' }}"></i>
+          {{ message }}
+          <button type="button" class="btn-close ms-auto" data-bs-dismiss="alert"></button>
+        </div>
+      {% endfor %}
+    {% endif %}
+  {% endwith %}
+
+  <!-- ─────────────────────────────────────────
+       SECTION 1 : FORM INPUT
+  ───────────────────────────────────────── -->
+  <div class="spk-card">
+    <div class="sec-title">
+      <div class="icon-box"><i class="bi bi-plus-lg"></i></div>
+      Input Data Alternatif Laptop
+    </div>
+
+    <form action="/tambah" method="POST" id="formInput">
+      <div class="row g-3">
+
+        <!-- Nama -->
+        <div class="col-12 col-md-4">
+          <label class="form-label">Nama Laptop</label>
+          <div class="input-group">
+            <span class="input-group-text"><i class="bi bi-laptop"></i></span>
+            <input type="text" name="nama" class="form-control" placeholder="cth: ASUS VivoBook 14" required />
+          </div>
+        </div>
+
+        <!-- Harga -->
+        <div class="col-6 col-md-2">
+          <label class="form-label">Harga (Rp)</label>
+          <div class="input-group">
+            <span class="input-group-text">Rp</span>
+            <input type="number" name="harga" class="form-control" placeholder="8500000" min="1" step="1" required />
+          </div>
+          <div class="form-text text-muted" style="font-size:.72rem">C1 – Cost</div>
+        </div>
+
+        <!-- RAM -->
+        <div class="col-6 col-md-2">
+          <label class="form-label">RAM (GB)</label>
+          <div class="input-group">
+            <input type="number" name="ram" class="form-control" placeholder="16" min="1" step="1" required />
+            <span class="input-group-text">GB</span>
+          </div>
+          <div class="form-text text-muted" style="font-size:.72rem">C2 – Benefit</div>
+        </div>
+
+        <!-- SSD -->
+        <div class="col-6 col-md-2">
+          <label class="form-label">SSD (GB)</label>
+          <div class="input-group">
+            <input type="number" name="ssd" class="form-control" placeholder="512" min="1" step="1" required />
+            <span class="input-group-text">GB</span>
+          </div>
+          <div class="form-text text-muted" style="font-size:.72rem">C3 – Benefit</div>
+        </div>
+
+        <!-- Berat -->
+        <div class="col-6 col-md-2">
+          <label class="form-label">Berat (kg)</label>
+          <div class="input-group">
+            <input type="number" name="berat" class="form-control" placeholder="1.5" min="0.1" step="0.01" required />
+            <span class="input-group-text">kg</span>
+          </div>
+          <div class="form-text text-muted" style="font-size:.72rem">C4 – Cost</div>
+        </div>
+
+        <!-- Submit -->
+        <div class="col-12 d-flex align-items-end">
+          <button type="submit" class="btn btn-primary-spk">
+            <i class="bi bi-plus-circle-fill me-1"></i>Tambah Alternatif
+          </button>
+        </div>
+      </div>
+    </form>
+  </div>
+
+
+  <!-- ─────────────────────────────────────────
+       SECTION 2 : TABEL DATA AWAL
+  ───────────────────────────────────────── -->
+  <div class="spk-card">
+    <div class="sec-title">
+      <div class="icon-box"><i class="bi bi-table"></i></div>
+      Tabel Data Awal Alternatif
+      {% if data %}
+        <span class="badge bg-primary ms-auto" style="font-size:.72rem">{{ data|length }} laptop</span>
+      {% endif %}
+    </div>
+
+    {% if data %}
+    <div class="table-scroll">
+      <table class="spk-table">
+        <thead>
+          <tr>
+            <th>No</th>
+            <th>Nama Laptop</th>
+            <th class="text-end">C1 – Harga (Rp)</th>
+            <th class="text-end">C2 – RAM (GB)</th>
+            <th class="text-end">C3 – SSD (GB)</th>
+            <th class="text-end">C4 – Berat (kg)</th>
+            <th class="text-center">Aksi</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for row in data %}
+          <tr>
+            <td class="mono text-muted">{{ loop.index }}</td>
+            <td><strong>{{ row.nama }}</strong></td>
+            <td class="mono text-end">{{ "{:,.0f}".format(row.harga) }}</td>
+            <td class="mono text-end">{{ row.ram|int }}</td>
+            <td class="mono text-end">{{ row.ssd|int }}</td>
+            <td class="mono text-end">{{ row.berat }}</td>
+            <td class="text-center">
+              <form action="/hapus/{{ row.id }}" method="POST" onsubmit="return confirm('Hapus laptop {{ row.nama }}?')">
+                <button type="submit" class="btn btn-danger-spk">
+                  <i class="bi bi-trash3"></i> Hapus
+                </button>
+              </form>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% else %}
+    <div class="empty-state">
+      <i class="bi bi-inbox"></i>
+      Belum ada data. Tambahkan alternatif laptop melalui form di atas.
+    </div>
+    {% endif %}
+  </div>
+
+
+  <!-- ─────────────────────────────────────────
+       SECTION 3 : NORMALISASI MATRIKS
+  ───────────────────────────────────────── -->
+  {% if normalisasi %}
+  <div class="spk-card">
+    <div class="sec-title">
+      <div class="icon-box"><i class="bi bi-calculator"></i></div>
+      Tabel Normalisasi Matriks (R)
+    </div>
+
+    <p style="font-size:.82rem; color:var(--muted); margin-bottom:1rem;">
+      <strong>Rumus:</strong>
+      Cost → <code>r<sub>ij</sub> = min(x<sub>j</sub>) / x<sub>ij</sub></code> &nbsp;|&nbsp;
+      Benefit → <code>r<sub>ij</sub> = x<sub>ij</sub> / max(x<sub>j</sub>)</code>
+    </p>
+
+    <div class="table-scroll">
+      <table class="spk-table">
+        <thead>
+          <tr>
+            <th>No</th>
+            <th>Nama Laptop</th>
+            <th class="text-center">C1 – Harga<br/><small style="font-weight:400;text-transform:none">(Cost)</small></th>
+            <th class="text-center">C2 – RAM<br/><small style="font-weight:400;text-transform:none">(Benefit)</small></th>
+            <th class="text-center">C3 – SSD<br/><small style="font-weight:400;text-transform:none">(Benefit)</small></th>
+            <th class="text-center">C4 – Berat<br/><small style="font-weight:400;text-transform:none">(Cost)</small></th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for row in normalisasi %}
+          <tr>
+            <td class="mono text-muted">{{ loop.index }}</td>
+            <td><strong>{{ row.nama }}</strong></td>
+
+            <!-- C1 -->
+            <td class="text-center">
+              <div class="formula-cell">{{ row.rumus_r1 }}</div>
+              <div class="result-cell">= {{ row.r1 }}</div>
+            </td>
+
+            <!-- C2 -->
+            <td class="text-center">
+              <div class="formula-cell">{{ row.rumus_r2 }}</div>
+              <div class="result-cell">= {{ row.r2 }}</div>
+            </td>
+
+            <!-- C3 -->
+            <td class="text-center">
+              <div class="formula-cell">{{ row.rumus_r3 }}</div>
+              <div class="result-cell">= {{ row.r3 }}</div>
+            </td>
+
+            <!-- C4 -->
+            <td class="text-center">
+              <div class="formula-cell">{{ row.rumus_r4 }}</div>
+              <div class="result-cell">= {{ row.r4 }}</div>
+            </td>
+          </tr>
+          {% endfor %}
+
+          <!-- Baris bobot -->
+          <tr class="bobot-info-row">
+            <td colspan="2" class="text-end">Bobot (W) →</td>
+            <td class="text-center">{{ bobot.C1 }}</td>
+            <td class="text-center">{{ bobot.C2 }}</td>
+            <td class="text-center">{{ bobot.C3 }}</td>
+            <td class="text-center">{{ bobot.C4 }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+
+  <!-- ─────────────────────────────────────────
+       SECTION 4 : HASIL PERANGKINGAN
+  ───────────────────────────────────────── -->
+  <div class="spk-card">
+    <div class="sec-title">
+      <div class="icon-box"><i class="bi bi-trophy"></i></div>
+      Hasil Perangkingan Akhir
+    </div>
+
+    <p style="font-size:.82rem; color:var(--muted); margin-bottom:1rem;">
+      <strong>Rumus Skor Akhir:</strong>
+      <code>V<sub>i</sub> = Σ (W<sub>j</sub> × r<sub>ij</sub>)</code>
+      = ({{ bobot.C1 }} × r1) + ({{ bobot.C2 }} × r2) + ({{ bobot.C3 }} × r3) + ({{ bobot.C4 }} × r4)
+    </p>
+
+    <div class="table-scroll">
+      <table class="spk-table">
+        <thead>
+          <tr>
+            <th class="text-center" style="width:60px">Peringkat</th>
+            <th>Nama Laptop</th>
+            <th>Detail Perhitungan</th>
+            <th style="min-width:200px">Skor Akhir (V<sub>i</sub>)</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% set max_skor = ranking[0].skor if ranking else 1 %}
+          {% for row in ranking %}
+          <tr class="{{ 'row-winner' if row.peringkat == 1 else '' }}">
+
+            <!-- Peringkat -->
+            <td class="text-center">
+              <span class="rank-badge {{ 'rank-1' if row.peringkat==1 else ('rank-2' if row.peringkat==2 else ('rank-3' if row.peringkat==3 else 'rank-n')) }}">
+                {{ row.peringkat }}
+              </span>
+            </td>
+
+            <!-- Nama -->
+            <td>
+              <strong>{{ row.nama }}</strong>
+              {% if row.peringkat == 1 %}
+                <span class="badge ms-1" style="background:#fef3c7;color:#92400e;font-size:.68rem">
+                  <i class="bi bi-star-fill"></i> Terbaik
+                </span>
+              {% endif %}
+            </td>
+
+            <!-- Detail -->
+            <td>
+              <div class="formula-cell" style="line-height:1.8">
+                ({{ bobot.C1 }}×{{ row.r1 }}) + ({{ bobot.C2 }}×{{ row.r2 }}) + ({{ bobot.C3 }}×{{ row.r3 }}) + ({{ bobot.C4 }}×{{ row.r4 }})
+              </div>
+            </td>
+
+            <!-- Skor -->
+            <td>
+              <div class="skor-bar-wrap">
+                <div class="skor-bar">
+                  <div class="skor-bar-fill" style="width: {{ ((row.skor / max_skor) * 100)|round(1) }}%"></div>
+                </div>
+                <span class="skor-val">{{ row.skor }}</span>
+              </div>
+            </td>
+
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Kesimpulan -->
+    {% if ranking %}
+    <div class="mt-3 p-3 rounded-3" style="background:#fffbeb;border:1.5px solid #fde68a;">
+      <div style="font-size:.88rem; color:#78350f;">
+        <i class="bi bi-lightbulb-fill me-1" style="color:#f59e0b"></i>
+        <strong>Kesimpulan:</strong>
+        Berdasarkan hasil perhitungan SAW dengan bobot C1={{ bobot.C1 }}, C2={{ bobot.C2 }}, C3={{ bobot.C3 }}, C4={{ bobot.C4 }},
+        laptop <strong>{{ ranking[0].nama }}</strong> mendapatkan skor tertinggi sebesar
+        <strong>{{ ranking[0].skor }}</strong> dan direkomendasikan sebagai pilihan terbaik
+        untuk kebutuhan operasional perusahaan.
+      </div>
+    </div>
+    {% endif %}
+
+  </div>
+  {% endif %}
+
+</div><!-- /main-wrap -->
+
+
+<!-- Footer -->
+<footer style="text-align:center; padding:1.5rem; font-size:.78rem; color:var(--muted); border-top:1px solid var(--border); background:var(--card-bg);">
+  SPK Pemilihan Laptop &mdash; Metode Simple Additive Weighting (SAW) &bull; Powered by Flask + SQLite
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+  // Auto-dismiss flash alerts setelah 4 detik
+  setTimeout(() => {
+    document.querySelectorAll('.alert.alert-dismissible').forEach(el => {
+      const bsAlert = bootstrap.Alert.getOrCreateInstance(el);
+      bsAlert.close();
+    });
+  }, 4000);
+
+  // Animasi bar skor saat halaman load
+  window.addEventListener('load', () => {
+    document.querySelectorAll('.skor-bar-fill').forEach(bar => {
+      const target = bar.style.width;
+      bar.style.width = '0%';
+      setTimeout(() => { bar.style.width = target; }, 200);
+    });
+  });
+</script>
+
+</body>
+</html>
